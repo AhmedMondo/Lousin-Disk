@@ -1,0 +1,14 @@
+# Safety and privacy
+The analyzer runs as the current Windows user. No elevation, shell command strings, uploads, account, automatic deletion or script execution. Scanning reads metadata and selected manifests. Explicit duplicate scans read file contents. Network folders still contact their file server and WebView2 maintenance is managed by Windows.
+
+The scanner skips reparse points, offline files and recall attributes. This also excludes some locally resident cloud files. Filters and Windows ACLs affect coverage. Use trusted local trees. Changes to ancestor paths during scanning cannot be completely excluded. Cloud providers, unusual filesystems and adversarial path races have not been exhaustively tested.
+
+Selected locations are handed to Explorer through a shell item ID. System actions are allowlisted. The recycle command accepts snapshot IDs and entry IDs. It resolves paths from the local database, requires a complete scan, checks identities, attributes, size and timestamps, enumerates every selected folder and checks the selection again after native confirmation. It rejects hard links, reparse points, protected paths, known document and source formats and incomplete folder listings. A scan root cannot be selected. Older directory records may lack an identity and require a rescan.
+
+Windows IFileOperation receives FOFX_RECYCLEONDELETE, FOF_ALLOWUNDO, FOF_NO_CONNECTED_ELEMENTS and FOF_WANTNUKEWARNING. The app does not suppress Windows prompts. Cancel if Windows offers permanent deletion. Use only trusted, idle local folders. The check and the Shell operation are separate. Changes in the gap, same-second edits of equal size and files with misleading names cannot all be detected. A multi-item operation may stop after some items have moved. Rescan afterward. There is no automatic purge.
+
+ Review estimates are heuristic. Caches can contain unique content and rebuilding dependencies may require an unavailable toolchain, lockfile, network or credentials. Preserve source, uncommitted work, secrets, Git history, databases, volumes, personal files and backups.
+
+SQLite data under %LOCALAPPDATA%\com.lousin.disk includes plaintext paths, application names, sizes, timestamps, preferences and duplicate digests. Profile access controls apply. History clearing affects the local index, never scanned files. Clearing does not guarantee secure erasure. Exports are separate files. CSV writes refuse overwrites and escape common spreadsheet formula prefixes. Treat exports as sensitive.
+
+For low storage, the index checks for 256 MiB at startup of a scan and requests cancellation below 128 MiB during progress. This is a guard, with no reservation of space. A large index, WAL, temporary SQLite data or export can consume more space. If the database is invalid, close the application and preserve the database plus sidecars before recovery. No automatic database replacement is attempted.

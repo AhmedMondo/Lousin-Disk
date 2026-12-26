@@ -1,0 +1,14 @@
+[package]
+name="engine"
+version="0.2.0"
+edition="2021"
+[dependencies]
+rusqlite={version="0.37",features=["bundled","functions"]}
+serde_json="1"
+blake3="1"
+rayon="1"
+regex="1"
+windows-sys={version="0.61",features=["Win32_Foundation","Win32_Storage_FileSystem","Win32_System_Threading","Win32_System_IO","Win32_System_Ioctl"]}
+winreg="0.55"
+[dev-dependencies]
+tempfile="3"
